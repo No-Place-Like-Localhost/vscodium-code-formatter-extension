@@ -1,0 +1,273 @@
+{
+  "name": "101-code-formatter",
+  "displayName": "101 Code Formatter - HTML JS and CSS Code Formatter",
+  "description": "Format JavaScript, CSS, and HTML code using js-beautify. Privacy-first, no external calls.",
+  "version": "1.0.0",
+  "publisher": "claraverse",
+  "license": "MIT",
+  "homepage": "https://github.com/claraverse-space/js-beautify-extension",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/claraverse-space/js-beautify-extension.git"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "beautify",
+    "format",
+    "javascript",
+    "css",
+    "html",
+    "prettier"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less",
+    "onLanguage:html"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsbeautify.formatDocument",
+        "title": "Format Document with js-beautify",
+        "category": "js-beautify"
+      },
+      {
+        "command": "jsbeautify.formatSelection",
+        "title": "Format Selection with js-beautify",
+        "category": "js-beautify"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "jsbeautify.formatSelection",
+          "group": "1_modification"
+        },
+        {
+          "when": "!editorHasSelection",
+          "command": "jsbeautify.formatDocument",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "jsbeautify.formatDocument",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "js-beautify",
+      "properties": {
+        "jsbeautify.language.html.braceStyle": {
+          "type": "string",
+          "default": "expand",
+          "enum": ["collapse", "expand", "end-expand", "none"],
+          "description": "Brace style for HTML",
+          "scope": "application"
+        },
+        "jsbeautify.language.css.braceStyle": {
+          "type": "string",
+          "default": "end-expand",
+          "enum": ["collapse", "expand", "end-expand", "none"],
+          "description": "Brace style for CSS",
+          "scope": "application"
+        },
+        "jsbeautify.language.js.braceStyle": {
+          "type": "string",
+          "default": "end-expand",
+          "enum": ["collapse", "expand", "end-expand", "none"],
+          "description": "Brace style for JavaScript",
+          "scope": "application"
+        },
+        "jsbeautify.indentSize": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "description": "Indentation size (number of tabs/spaces)",
+          "scope": "application"
+        },
+        "jsbeautify.indentChar": {
+          "type": "string",
+          "default": "\t",
+          "enum": ["\t", " "],
+          "description": "Character to use for indentation (tab or space)",
+          "scope": "application"
+        },
+        "jsbeautify.indentWithTabs": {
+          "type": "boolean",
+          "default": true,
+          "description": "Indent with tabs instead of spaces",
+          "scope": "application"
+        },
+        "jsbeautify.preserveNewlines": {
+          "type": "boolean",
+          "default": false,
+          "description": "Preserve existing line breaks",
+          "scope": "application"
+        },
+        "jsbeautify.maxPreserveNewlines": {
+          "type": "number",
+          "default": -1,
+          "description": "Maximum consecutive newlines to preserve (-1 for unlimited)",
+          "scope": "application"
+        },
+        "jsbeautify.keepArrayIndentation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep array indentation",
+          "scope": "application"
+        },
+        "jsbeautify.breakChainedMethods": {
+          "type": "boolean",
+          "default": false,
+          "description": "Break chained methods onto new lines",
+          "scope": "application"
+        },
+        "jsbeautify.wrapLineLength": {
+          "type": "number",
+          "default": 0,
+          "description": "Wrap lines at this length (0 for no wrap)",
+          "scope": "application"
+        },
+        "jsbeautify.spaceBeforeConditional": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add space before conditional statements",
+          "scope": "application"
+        },
+        "jsbeautify.unescapeStrings": {
+          "type": "boolean",
+          "default": false,
+          "description": "Unescape printable strings",
+          "scope": "application"
+        },
+        "jsbeautify.jslintHappy": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable jslint stricter mode",
+          "scope": "application"
+        },
+        "jsbeautify.endWithNewline": {
+          "type": "boolean",
+          "default": false,
+          "description": "End file with newline",
+          "scope": "application"
+        },
+        "jsbeautify.indentInnerHtml": {
+          "type": "boolean",
+          "default": false,
+          "description": "Indent <head> and <body> sections in HTML",
+          "scope": "application"
+        },
+        "jsbeautify.commaFirst": {
+          "type": "boolean",
+          "default": false,
+          "description": "Put commas at the beginning of lines",
+          "scope": "application"
+        },
+        "jsbeautify.e4x": {
+          "type": "boolean",
+          "default": true,
+          "description": "Support E4X syntax",
+          "scope": "application"
+        },
+        "jsbeautify.indentEmptyLines": {
+          "type": "boolean",
+          "default": false,
+          "description": "Indent empty lines",
+          "scope": "application"
+        },
+        "jsbeautify.indentScripts": {
+          "type": "string",
+          "default": "keep",
+          "enum": ["normal", "keep", "separate"],
+          "description": "Indent scripts in HTML",
+          "scope": "application"
+        },
+        "jsbeautify.wrapAttributes": {
+          "type": "string",
+          "default": "auto",
+          "enum": ["auto", "force", "force-aligned", "force-expand-multiline", "aligned-multiple", "preserve", "preserve-aligned"],
+          "description": "Wrap attributes in HTML",
+          "scope": "application"
+        },
+        "jsbeautify.enabledLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["javascript", "typescript", "css", "scss", "less", "html"]
+          },
+          "default": ["javascript", "typescript", "css", "scss", "less", "html"],
+          "description": "Languages to enable js-beautify for",
+          "scope": "application"
+        },
+        "jsbeautify.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format document on save (requires editor.formatOnSave)",
+          "scope": "application"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "javascript",
+        "extensions": [".js", ".mjs", ".cjs"]
+      },
+      {
+        "id": "typescript",
+        "extensions": [".ts", ".tsx"]
+      },
+      {
+        "id": "css",
+        "extensions": [".css"]
+      },
+      {
+        "id": "scss",
+        "extensions": [".scss"]
+      },
+      {
+        "id": "less",
+        "extensions": [".less"]
+      },
+      {
+        "id": "html",
+        "extensions": [".html", ".htm"]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {
+    "js-beautify": "^1.14.11"
+  }
+}
